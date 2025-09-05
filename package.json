@@ -1,0 +1,55 @@
+{
+  "name": "conversions-uploader-deaisp",
+  "version": "4.4.1",
+  "bin": {
+    "conversions-uploader-deaisp": "bin/conversions-uploader-deaisp.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "cdk": "cdk",
+    "deploy:marrish:dev": "cdk deploy CVUploaderDeaispForMarrishStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:marrish:dry": "cdk synth CVUploaderDeaispForMarrishStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:marrish:prod": "cdk deploy CVUploaderDeaispForMarrishStack -c APP_STAGE=prod -c EVENT_BRIDGE=true --profile k.sawatari",
+    "deploy:marrish:events:dev": "cdk deploy CVUploaderDeaispForMarrishEvents-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:marrish:events:dry": "cdk synth CVUploaderDeaispForMarrishEvents-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:marrish:events:prod": "cdk deploy CVUploaderDeaispForMarrishEvents -c APP_STAGE=prod -c EVENT_BRIDGE=true --profile k.sawatari",
+    "deploy:ange:dev": "cdk deploy CVUploaderDeaispForAngeStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:ange:dry": "cdk synth CVUploaderDeaispForAngeStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:ange:prod": "cdk deploy CVUploaderDeaispForAngeStack -c APP_STAGE=prod -c EVENT_BRIDGE=true --profile k.sawatari",
+    "deploy:ange:events:dev": "cdk deploy CVUploaderDeaispAngeEvents-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:ange:events:dry": "cdk synth CVUploaderDeaispAngeEvents-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:ange:events:prod": "cdk deploy CVUploaderDeaispAngeEvents -c APP_STAGE=prod -c EVENT_BRIDGE=true --profile k.sawatari",
+    "deploy:acctra:dev": "cdk deploy CVUploaderDeaispForAcctraStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:acctra:dry": "cdk synth CVUploaderDeaispForAcctraStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:acctra:prod": "cdk deploy CVUploaderDeaispForAcctraStack -c APP_STAGE=prod -c EVENT_BRIDGE=true --profile k.sawatari",
+    "deploy:pcmax:dev": "cdk deploy CVUploaderDeaispForPcmaxStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:pcmax:dry": "cdk synth CVUploaderDeaispForPcmaxStack-dev -c APP_STAGE=dev -c EVENT_BRIDGE=false --profile k.sawatari",
+    "deploy:pcmax:prod": "cdk deploy CVUploaderDeaispForPcmaxStack -c APP_STAGE=prod -c EVENT_BRIDGE=true --profile k.sawatari"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.146",
+    "@types/jest": "^29.5.14",
+    "@types/node": "22.7.9",
+    "aws-cdk": "2.166.0",
+    "aws-lambda": "^1.0.7",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.6.3"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.717.0",
+    "@aws-sdk/client-secrets-manager": "^3.716.0",
+    "aws-cdk-lib": "2.166.0",
+    "axios": "^1.7.9",
+    "constructs": "^10.0.0",
+    "csv-stringify": "^6.5.2",
+    "csvtojson": "^2.0.10",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "google-ads-api": "^19.0.4-rest-beta",
+    "source-map-support": "^0.5.21"
+  }
+}
