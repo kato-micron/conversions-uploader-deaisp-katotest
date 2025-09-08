@@ -31,6 +31,8 @@ export class ConversionsUploaderDeaispForMarrishStack extends cdk.Stack {
     const region = this.region;
     const account = this.account;
     const eventBridgeEnabled = this.node.tryGetContext('EVENT_BRIDGE') === 'true';
+    const sendMode = this.node.tryGetContext('SEND_MODE') || 'google';
+    const destEndpoint = this.node.tryGetContext('DEST_ENDPOINT') || '';
 
     const rawDataBucket = props?.rawDataBucket;
     if (!rawDataBucket) {
@@ -106,6 +108,8 @@ export class ConversionsUploaderDeaispForMarrishStack extends cdk.Stack {
         APPSFLYER_DATALOCKER_OBJ_PREFIX: datalockerObjPrefix,
         GOOGLE_CLICK_ID_LIST_CONVERSION_NAME_MARRISH: googleClickIdListConversionName,
         SLACK_WEBHOOK_ENDPOINT: slackWebhookEndpoint,
+        SEND_MODE: sendMode,
+        DEST_ENDPOINT: destEndpoint,
       },
     });
 
@@ -184,6 +188,8 @@ export class GCLIDUploaderDeaispForMarrishEventsStack extends cdk.Stack {
     const region = this.region;
     const account = this.account;
     const eventBridgeEnabled = this.node.tryGetContext('EVENT_BRIDGE') === 'true';
+    const sendMode = this.node.tryGetContext('SEND_MODE') || 'google';
+    const destEndpoint = this.node.tryGetContext('DEST_ENDPOINT') || '';
 
     const rawDataBucket = props?.rawDataBucket;
     if (!rawDataBucket) {
@@ -280,6 +286,8 @@ export class GCLIDUploaderDeaispForMarrishEventsStack extends cdk.Stack {
         GOOGLE_CLICK_ID_LIST_CONVERSION_VALUE_REGISTRATION_MALE: googleClickIdListConversionValueRegistrationMale,
         GOOGLE_CLICK_ID_LIST_CONVERSION_VALUE_REGISTRATION_FEMALE: googleClickIdListConversionValueRegistrationFemale,
         SLACK_WEBHOOK_ENDPOINT: slackWebhookEndpoint,
+        SEND_MODE: sendMode,
+        DEST_ENDPOINT: destEndpoint,
       },
     });
 

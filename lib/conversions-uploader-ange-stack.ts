@@ -32,6 +32,8 @@ export class ConversionsUploaderDeaispForAngeStack extends cdk.Stack {
     const region = this.region;
     const account = this.account;
     const eventBridgeEnabled = this.node.tryGetContext('EVENT_BRIDGE') === 'true';
+    const sendMode = this.node.tryGetContext('SEND_MODE') || 'google';
+    const destEndpoint = this.node.tryGetContext('DEST_ENDPOINT') || '';
 
     const rawDataBucket = props?.rawDataBucket;
     if (!rawDataBucket) {
@@ -113,6 +115,8 @@ export class ConversionsUploaderDeaispForAngeStack extends cdk.Stack {
         ADJUST_APP_ID_ANDROID: adjustAppIdAndroid,  
         GOOGLE_CLICK_ID_LIST_CONVERSION_NAME: googleClickIdListConversionName,
         SLACK_WEBHOOK_ENDPOINT: slackWebhookEndpoint,
+        SEND_MODE: sendMode,
+        DEST_ENDPOINT: destEndpoint,
       },
     });
 
@@ -192,6 +196,8 @@ export class ConversionsUploaderDeaispForAngeEventsStack extends cdk.Stack {
     const region = this.region;
     const account = this.account;
     const eventBridgeEnabled = this.node.tryGetContext('EVENT_BRIDGE') === 'true';
+    const sendMode = this.node.tryGetContext('SEND_MODE') || 'google';
+    const destEndpoint = this.node.tryGetContext('DEST_ENDPOINT') || '';
 
     const rawDataBucket = props?.rawDataBucket;
     if (!rawDataBucket) {
@@ -287,6 +293,8 @@ export class ConversionsUploaderDeaispForAngeEventsStack extends cdk.Stack {
         GOOGLE_CLICK_ID_LIST_CONVERSION_VALUE_REGISTRATION_MALE: googleClickIdListConversionValueRegistrationMale,
         GOOGLE_CLICK_ID_LIST_CONVERSION_VALUE_REGISTRATION_FEMALE: googleClickIdListConversionValueRegistrationFemale,
         SLACK_WEBHOOK_ENDPOINT: slackWebhookEndpoint,
+        SEND_MODE: sendMode,
+        DEST_ENDPOINT: destEndpoint,
       },
     });
 

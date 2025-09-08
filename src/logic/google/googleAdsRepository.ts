@@ -3,6 +3,7 @@ import { GoogleAdsAPITypes } from '@logic/types/googleads'
 import { GoogleAdsApi, services, resources, Customer, protobuf, errors } from 'google-ads-api'
 import { googleAdsApiEnv } from '@logic/env'
 import { googleAdsFlattenError } from '@logic/helpers'
+import axios from 'axios'
 
 const decodePartialFailureDetails = (details: protobuf.IAny[]): GoogleAdsAPITypes.FlattenedError[] => {
   const flattenedErrors: GoogleAdsAPITypes.FlattenedError[] = []
@@ -90,6 +91,50 @@ export class GoogleAdsRepositoryImpl implements GoogleAdsRepository {
     conversionName: string
   ): Promise<GoogleAdsAPITypes.ConversionsUploadingResults> {
     console.log(`GoogleAdsRepositoryImpl.uploadConversions() / ${clickIdType} >> ${rows.length} rows`)
+
+    // SEND_MODE switching (google | http | mock)
+    const sendMode = (process.env.SEND_MODE || 'google').toLowerCase()
+    const destEndpoint = process.env.DEST_ENDPOINT || ''
+    console.log(`SEND_MODE=${sendMode}${sendMode === 'http' ? `, DEST_ENDPOINT=${destEndpoint}` : ''}`)
+
+    // Mock: no external calls, just pretend success
+    if (sendMode === 'mock') {
+      console.log(`[MOCK] Skipping external send. rows=${rows.length}, type=${clickIdType}, cv=${conversionName}`)
+      return { result: 'success', count: rows.length, hasPartialFailure: false, flattenedErrors: [] }
+    }
+
+    // HTTP: send summary to external endpoint instead of Google Ads
+    if (sendMode === 'http') {
+      if (!destEndpoint || !/^https?:\/\//i.test(destEndpoint)) {
+        console.log(`[HTTP] Invalid DEST_ENDPOINT. Aborting.`)
+        return { result: 'failed', count: 0, hasPartialFailure: false, flattenedErrors: [] }
+      }
+      try {
+        // Keep payload modest: send summary and a small preview
+        const previewCount = Math.min(rows.length, 50)
+        const payload = {
+          mode: 'http-proxy',
+          source: 'conversions-uploader-deaisp',
+          customerId: this.customerId,
+          clickIdType,
+          conversionName,
+          rows_count: rows.length,
+          rows_preview: rows.slice(0, previewCount),
+          timestamp: new Date().toISOString(),
+        }
+        const resp = await axios.post(destEndpoint, payload, { timeout: 15000 })
+        console.log(`[HTTP] Sent to ${destEndpoint} status=${resp.status}`)
+        // Treat any 2xx as success
+        if (resp.status >= 200 && resp.status < 300) {
+          return { result: 'success', count: rows.length, hasPartialFailure: false, flattenedErrors: [] }
+        }
+        console.log(`[HTTP] Non-2xx response received`)
+        return { result: 'failed', count: 0, hasPartialFailure: false, flattenedErrors: [] }
+      } catch (error) {
+        console.log(`[HTTP] Error sending to endpoint: ${error}`)
+        return { result: 'failed', count: 0, hasPartialFailure: false, flattenedErrors: [] }
+      }
+    }
 
     let hasPartialFailure = false
     // conversion_actionの指定フォーマット

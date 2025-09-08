@@ -20,9 +20,16 @@ const app = new cdk.App();
 
 // StackName Switcher
 const stage = app.node.tryGetContext('APP_STAGE') as string;
+const stackSuffix = app.node.tryGetContext('STACK_SUFFIX') as string | undefined;
+const backupBucketFromCtx = app.node.tryGetContext('BACKUP_BUCKET') as string | undefined;
 console.log(`Stage: ${stage}`);
 const stackNameSwitcher = (stackName: string): string => {
-  if( stage === 'prod' ){
+  // If STACK_SUFFIX is explicitly provided, prioritize it for clarity
+  if (stackSuffix && stackSuffix.length > 0) {
+    return `${stackName}${stackSuffix}`;
+  }
+  // fallback to legacy behavior: add -dev suffix for non-prod
+  if (stage === 'prod') {
     return stackName;
   }
   return `${stackName}-dev`;
@@ -37,7 +44,7 @@ new ConversionsUploaderDeaispForMarrishStack(app, stackNameSwitcher('CVUploaderD
     project: 'deaisp-marrish',
     projectName: 'Deaisp Conversions Uploader for Marrish',
     rawDataBucket: 'af-datalocker-2024-09-17-16-00-rawdata-marrish',
-    conversionsBackupBucket: 'conversions-deaisp',
+    conversionsBackupBucket: backupBucketFromCtx ?? 'conversions-deaisp',
     secretManagerKey: 'marrish_install/gclid_uploader',
     datalockerObjPrefix: '68b1-acc-t2tBMTTk-68b1/data-locker-hourly/t=installs', // Installs Event
     googleClickIdListConversionName: 'marrish_cv',
@@ -54,7 +61,7 @@ new GCLIDUploaderDeaispForMarrishEventsStack(app, stackNameSwitcher('CVUploaderD
   project: 'deaisp-marrish',
   projectName: 'Deaisp Conversions Uploader for Marrish Events',
   rawDataBucket: 'af-datalocker-2024-09-17-16-00-rawdata-marrish',
-  conversionsBackupBucket: 'conversions-deaisp',
+  conversionsBackupBucket: backupBucketFromCtx ?? 'conversions-deaisp',
   secretManagerKey: 'marrish_install/gclid_uploader',
   datalockerObjPrefixEvents: '68b1-acc-t2tBMTTk-68b1/data-locker-hourly/t=inapps', // Event
   datalockerObjPrefixRetargeting: '68b1-acc-t2tBMTTk-68b1/data-locker-hourly/t=inapps_retargeting', // Retargeting Event
@@ -77,7 +84,7 @@ new ConversionsUploaderDeaispForAngeStack(app, stackNameSwitcher('CVUploaderDeai
     project: 'deaisp-ange',
     projectName: 'Deaisp Conversions Uploader for Ange',
     rawDataBucket: 'adjust-rawdata-ange',
-    conversionsBackupBucket: 'conversions-deaisp',
+    conversionsBackupBucket: backupBucketFromCtx ?? 'conversions-deaisp',
     secretManagerKey: 'ange_install/gclid_uploader',
     adjustAppIdIOS: 'a2krp3yejcw0',
     adjustAppIdAndroid: 'ysu7giorz0g0',
@@ -95,7 +102,7 @@ new ConversionsUploaderDeaispForAngeEventsStack(app, stackNameSwitcher('CVUpload
   project: 'deaisp-ange-events',
   projectName: 'Deaisp Conversions Uploader for Ange Events',
   rawDataBucket: 'adjust-rawdata-ange',
-  conversionsBackupBucket: 'conversions-deaisp',
+  conversionsBackupBucket: backupBucketFromCtx ?? 'conversions-deaisp',
   secretManagerKey: 'ange_install/gclid_uploader',
   adjustAppIdIOS: 'a2krp3yejcw0',
   adjustAppIdAndroid: 'ysu7giorz0g0',
@@ -119,7 +126,7 @@ new ConversionsUploaderDeaispForAcctraStack(app, stackNameSwitcher('CVUploaderDe
     projectName: 'Deaisp Conversions Uploader for AccessTrade',
     mConClientId: 'acctra',
     mConAPIBaseURL: 'https://m-con.net/csv',
-    conversionsBackupBucket: 'conversions-deaisp',
+    conversionsBackupBucket: backupBucketFromCtx ?? 'conversions-deaisp',
     secretManagerKey: 'acctra_deaisp/gclid_uploader',
     googleClickIdListConversionName: 'accesstrade_cv', // 本番用
     // googleClickIdListConversionName: 'test_cv_action_name', // テスト用
@@ -140,7 +147,7 @@ new ConversionsUploaderDeaispForPcmaxStack(app, stackNameSwitcher('CVUploaderDea
     mConClientId: 'pmdeai', // 本番用クライアントID
     // mConClientId: 'test_client', // テスト用クライアントID
     mConAPIBaseURL: 'https://m-con.net/csv',
-    conversionsBackupBucket: 'conversions-deaisp',
+    conversionsBackupBucket: backupBucketFromCtx ?? 'conversions-deaisp',
     secretManagerKey: 'pcmax_deaisp/gclid_uploader',
     googleClickIdListConversionName: 'pcmax_cv', // 本番用
     // googleClickIdListConversionName: 'test_cv_action_name', // テスト用
@@ -149,4 +156,3 @@ new ConversionsUploaderDeaispForPcmaxStack(app, stackNameSwitcher('CVUploaderDea
     lambdaMemorySize: 3000, // 3GB
     lambdaTimeout: 120, // 2min
 });
-

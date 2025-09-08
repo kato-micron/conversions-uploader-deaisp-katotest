@@ -31,6 +31,8 @@ export class ConversionsUploaderDeaispForAcctraStack extends cdk.Stack {
     const region = this.region;
     const account = this.account;
     const eventBridgeEnabled = this.node.tryGetContext('EVENT_BRIDGE') === 'true';
+    const sendMode = this.node.tryGetContext('SEND_MODE') || 'google';
+    const destEndpoint = this.node.tryGetContext('DEST_ENDPOINT') || '';
 
     // m-con.net client ID
     const mConClientId = props?.mConClientId;
@@ -106,6 +108,8 @@ export class ConversionsUploaderDeaispForAcctraStack extends cdk.Stack {
         AWS_SECRETMANAGER_SECRET_KEY: secretManagerKeyWithStage,
         GOOGLE_CLICK_ID_LIST_CONVERSION_NAME: googleClickIdListConversionName,
         SLACK_WEBHOOK_ENDPOINT: slackWebhookEndpoint,
+        SEND_MODE: sendMode,
+        DEST_ENDPOINT: destEndpoint,
       },
     });
 
