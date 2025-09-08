@@ -48,7 +48,7 @@ new ConversionsUploaderDeaispForMarrishStack(app, stackNameSwitcher('CVUploaderD
     secretManagerKey: 'marrish_install/gclid_uploader',
     datalockerObjPrefix: '68b1-acc-t2tBMTTk-68b1/data-locker-hourly/t=installs', // Installs Event
     googleClickIdListConversionName: 'marrish_cv',
-    slackWebhookEndpoint: '/services/TA7PP9D6F/B01E31T2XQQ/hfNEzm8pqnxyBuJBbHnrlNcd',
+    slackWebhookEndpoint: '/services/TA7PP9D6F/B094YPJQ7UJ/MGPxXTUBTdPGAFeTlC5yeyOp',
     schedule: 'cron(5 0 ? * * *)', // UTC 00:05 = JST 09:05 取得するフォルダはJST基準
     lambdaMemorySize: 3000, // 3GB
     lambdaTimeout: 120, // 2min
@@ -68,7 +68,7 @@ new GCLIDUploaderDeaispForMarrishEventsStack(app, stackNameSwitcher('CVUploaderD
   googleClickIdListConversionName: 'marrish_reg',
   googleClickIdListConversionValueRegistrationMale: '6000',
   googleClickIdListConversionValueRegistrationFemale: '2000',
-  slackWebhookEndpoint: '/services/TA7PP9D6F/B01E31T2XQQ/hfNEzm8pqnxyBuJBbHnrlNcd',
+  slackWebhookEndpoint: '/services/TA7PP9D6F/B094YPJQ7UJ/MGPxXTUBTdPGAFeTlC5yeyOp',
   schedule: 'cron(9 0 ? * * *)', // UTC 00:05 = JST 09:05 取得するフォルダはJST基準
   lambdaMemorySize: 3000, // 3GB
   lambdaTimeout: 240, // 4min
@@ -89,7 +89,7 @@ new ConversionsUploaderDeaispForAngeStack(app, stackNameSwitcher('CVUploaderDeai
     adjustAppIdIOS: 'a2krp3yejcw0',
     adjustAppIdAndroid: 'ysu7giorz0g0',
     googleClickIdListConversionName: 'ange_cv',
-    slackWebhookEndpoint: '/services/TA7PP9D6F/B01E31T2XQQ/hfNEzm8pqnxyBuJBbHnrlNcd',
+    slackWebhookEndpoint: '/services/TA7PP9D6F/B094YPJQ7UJ/MGPxXTUBTdPGAFeTlC5yeyOp',
     schedule: 'cron(6 0 ? * * *)', // UTC 05:05 = JST 14:05 取得するフォルダはJST基準
     lambdaMemorySize: 3000, // 3GB
     lambdaTimeout: 300, // 5min
@@ -109,7 +109,7 @@ new ConversionsUploaderDeaispForAngeEventsStack(app, stackNameSwitcher('CVUpload
   googleClickIdListConversionName: 'ange_reg',
   googleClickIdListConversionValueRegistrationMale: '5000',
   googleClickIdListConversionValueRegistrationFemale: '2500',
-  slackWebhookEndpoint: '/services/TA7PP9D6F/B01E31T2XQQ/hfNEzm8pqnxyBuJBbHnrlNcd',
+  slackWebhookEndpoint: '/services/TA7PP9D6F/B094YPJQ7UJ/MGPxXTUBTdPGAFeTlC5yeyOp',
   schedule: 'cron(10 0 ? * * *)', // UTC 00:10 = JST 09:10 取得するフォルダはJST基準
   lambdaMemorySize: 3000, // 3GB
   lambdaTimeout: 300, // 5min
@@ -130,7 +130,7 @@ new ConversionsUploaderDeaispForAcctraStack(app, stackNameSwitcher('CVUploaderDe
     secretManagerKey: 'acctra_deaisp/gclid_uploader',
     googleClickIdListConversionName: 'accesstrade_cv', // 本番用
     // googleClickIdListConversionName: 'test_cv_action_name', // テスト用
-    slackWebhookEndpoint: '/services/TA7PP9D6F/B01E31T2XQQ/hfNEzm8pqnxyBuJBbHnrlNcd',
+    slackWebhookEndpoint: '/services/TA7PP9D6F/B094YPJQ7UJ/MGPxXTUBTdPGAFeTlC5yeyOp',
     schedule: 'cron(7 0 ? * * *)', // UTC 06:05 = JST 15:05 取得するフォルダはJST基準
     lambdaMemorySize: 3000, // 3GB
     lambdaTimeout: 120, // 2min
@@ -151,7 +151,7 @@ new ConversionsUploaderDeaispForPcmaxStack(app, stackNameSwitcher('CVUploaderDea
     secretManagerKey: 'pcmax_deaisp/gclid_uploader',
     googleClickIdListConversionName: 'pcmax_cv', // 本番用
     // googleClickIdListConversionName: 'test_cv_action_name', // テスト用
-    slackWebhookEndpoint: '/services/TA7PP9D6F/B01E31T2XQQ/hfNEzm8pqnxyBuJBbHnrlNcd',
+    slackWebhookEndpoint: '/services/TA7PP9D6F/B094YPJQ7UJ/MGPxXTUBTdPGAFeTlC5yeyOp',
     schedule: 'cron(8 0 ? * * *)', // UTC 07:05 = JST 16:05 取得するフォルダはJST基準
     lambdaMemorySize: 3000, // 3GB
     lambdaTimeout: 120, // 2min

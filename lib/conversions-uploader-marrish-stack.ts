@@ -81,7 +81,8 @@ export class ConversionsUploaderDeaispForMarrishStack extends cdk.Stack {
     
     // Lambda 関数を定義
     const projectId = props?.project || 'unknown';
-    const functionName = `${projectId}-${this.stackName}-${stage}-run`;
+    const baseFunctionName = `${projectId}-${this.stackName}-${stage}-run`;
+    const functionName = baseFunctionName.length > 64 ? baseFunctionName.slice(0, 64) : baseFunctionName;
     const runFunction = new lambdaNodejs.NodejsFunction(this, 'RunFunction', {
       functionName: functionName, // Lambda 関数名（コンソールで表示される名前）
       entry: 'src/functions/cv-uploader-for-marrish.ts', // Lambda 関数のエントリーポイント
@@ -256,7 +257,8 @@ export class GCLIDUploaderDeaispForMarrishEventsStack extends cdk.Stack {
     
     // Lambda 関数を定義
     const projectId = props?.project || 'unknown';
-    const functionName = `${projectId}-${this.stackName}-${stage}-run`;
+    const baseFunctionName = `${projectId}-${this.stackName}-${stage}-run`;
+    const functionName = baseFunctionName.length > 64 ? baseFunctionName.slice(0, 64) : baseFunctionName;
     const runFunction = new lambdaNodejs.NodejsFunction(this, 'RunFunction', {
       functionName: functionName, // Lambda 関数名（コンソールで表示される名前）
       entry: 'src/functions/cv-uploader-for-marrish-events.ts', // Lambda 関数のエントリーポイント
